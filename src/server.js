@@ -5,15 +5,17 @@ const express = require('express');
 const { ALPHABET, CODE_LENGTH, SHARED_SECRET } = require('./hmac8');
 const { CodeStore } = require('./store');
 
-function createApp(store = new CodeStore()) {
+function createApp(store = new CodeStore(), { serveStatic = true } = {}) {
   const app = express();
 
   app.use(express.json());
-  app.use(
-    '/vendor/three',
-    express.static(path.join(__dirname, '..', 'node_modules', 'three', 'build'))
-  );
-  app.use(express.static(path.join(__dirname, '..', 'public')));
+  if (serveStatic) {
+    app.use(
+      '/vendor/three',
+      express.static(path.join(__dirname, '..', 'node_modules', 'three', 'build'))
+    );
+    app.use(express.static(path.join(__dirname, '..', 'public')));
+  }
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'sentinel-8' });

@@ -7,6 +7,9 @@ node_modules/
 # Vercel local config
 .vercel
 
+# Build-generated vendor assets
+public/vendor/
+
 # Runtime state & logs
 data/
 *.log

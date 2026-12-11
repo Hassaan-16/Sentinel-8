@@ -4,6 +4,7 @@
   "description": "Decentralized 8-character one-time HMAC code generator service",
   "main": "src/server.js",
   "scripts": {
+    "build": "node scripts/copy-three.js",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test test/*.test.js"
