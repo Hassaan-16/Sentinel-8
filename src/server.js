@@ -89,13 +89,14 @@ function createApp(store = new CodeStore(), { serveStatic = true } = {}) {
   return app;
 }
 
+const defaultStore = new CodeStore();
+const app = createApp(defaultStore);
+
 if (require.main === module) {
   const PORT = Number(process.env.PORT) || 3000;
   const HOST = process.env.HOST || '0.0.0.0';
-  const store = new CodeStore();
-  const app = createApp(store);
 
-  store
+  defaultStore
     .init()
     .then(() => {
       app.listen(PORT, HOST, () => {
@@ -108,4 +109,5 @@ if (require.main === module) {
     });
 }
 
-module.exports = { createApp };
+app.createApp = createApp;
+module.exports = app;

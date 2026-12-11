@@ -27,6 +27,6 @@ Open `http://localhost:3000`.
 
 ## Deploy Live on the Web
 
-- **Vercel**: Pre-configured via `vercel.json` and `api/index.js`. Push to GitHub and import into [Vercel](https://vercel.com/new), or run `npx vercel --prod`. *(Note: Vercel serverless `/tmp` storage is ephemeral across cold starts; connect a database/KV store if you need permanent counter persistence on Vercel.)*
+- **Vercel**: Pre-configured via `vercel.json` and `src/server.js`. Push to GitHub and import into [Vercel](https://vercel.com/new), or run `npx vercel --prod`. *(Note: Vercel serverless `/tmp` storage is ephemeral across cold starts; connect a database/KV store if you need permanent counter persistence on Vercel.)*
 - **Render**: Push to GitHub and connect the repo on [Render](https://render.com) — `render.yaml` is pre-configured. Attach a Persistent Disk and set `DATA_FILE=/var/data/state.json` for permanent persistence.
 - **Railway / Fly.io / Docker**: Build and deploy using the included `Dockerfile` (`PORT` defaults to `3000`).
