@@ -1,0 +1,18 @@
+{
+  "name": "sentinel-8",
+  "version": "1.0.0",
+  "description": "Decentralized 8-character one-time HMAC code generator service",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "three": "^0.187.0"
+  }
+}

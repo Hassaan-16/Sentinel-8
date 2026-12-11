@@ -1,0 +1,24 @@
+# Ignored workspace folders
+skills/
+
+# Dependencies
+node_modules/
+
+# Vercel local config
+.vercel
+
+# Runtime state & logs
+data/
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

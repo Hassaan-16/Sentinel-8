@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentinel-8</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- ==================== AUTH / LOGIN VIEW ==================== -->
+    <main id="auth-view" class="auth-shell">
+      <div class="auth-layout">
+        <!-- 3D Cursor-Tracking Hooded Sentinel Statue Stage -->
+        <section class="statue-panel" aria-label="Interactive 3D Sentinel Statue">
+          <div id="statue-canvas" class="statue-canvas"></div>
+        </section>
+
+        <!-- Login Card -->
+        <section class="auth-card-wrap">
+          <div class="auth-card">
+            <div class="brand-lockup">
+              <div class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h1>Sentinel-8</h1>
+              </div>
+            </div>
+
+            <form id="login-form" class="auth-form" novalidate>
+              <div class="field">
+                <label for="login-email">Operator Email</label>
+                <input
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  placeholder="operator@sentinel-8.local"
+                  autocomplete="username"
+                />
+              </div>
+
+              <div class="field">
+                <label for="login-password">Password</label>
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  placeholder="••••••••••••"
+                  autocomplete="current-password"
+                />
+              </div>
+
+              <div class="auth-row">
+                <label class="checkbox-label">
+                  <input id="remember-me" type="checkbox" checked />
+                  <span>Keep me signed in</span>
+                </label>
+              </div>
+
+              <button type="submit" id="login-btn" class="btn btn-primary btn-full">
+                Log In
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <div id="app-view" class="app-shell hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-icon brand-icon-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="topbar-title">Sentinel-8</div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="open-spec-btn" type="button" class="btn btn-ghost btn-sm">
+            Offline Verifier Spec
+          </button>
+          <div class="user-chip" id="user-chip">operator@sentinel-8.local</div>
+          <button id="logout-btn" type="button" class="btn btn-outline btn-sm">
+            Log Out
+          </button>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Stats Row -->
+        <section class="stats-grid" aria-label="Service statistics">
+          <div class="stat-card">
+            <span class="stat-label">Codes Issued</span>
+            <strong class="stat-value" id="stat-total">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Next Counter</span>
+            <strong class="stat-value" id="stat-next">#1</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Code Length</span>
+            <strong class="stat-value">8 chars</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Allowed Charset</span>
+            <strong class="stat-value">A-Z, a-z, 0-9, !@#$%^&amp;*</strong>
+          </div>
+        </section>
+
+        <!-- Hero Grid: Generator + Interactive 3D Globe -->
+        <section class="hero-grid">
+          <!-- Generator Card -->
+          <div class="card generator-card">
+            <div class="card-header">
+              <div>
+                <h2>Generate One-Time Verification Code</h2>
+                <p class="muted">
+                  Each code is cryptographically derived from the shared secret and a
+                  strictly increasing counter. Once issued, it can never be generated again.
+                </p>
+              </div>
+            </div>
+
+            <form id="generate-form" class="generate-controls">
+              <input
+                id="code-label"
+                type="text"
+                maxlength="80"
+                placeholder="Optional reference label (e.g., Terminal B, User #104)"
+              />
+              <button type="submit" id="generate-btn" class="btn btn-primary">
+                Generate 8-Char Code
+              </button>
+            </form>
+
+            <!-- Active Generated Code Display -->
+            <div id="code-stage" class="code-stage empty">
+              <div id="code-placeholder" class="code-placeholder">
+                Click <strong>Generate 8-Char Code</strong> to issue a new single-use HMAC code.
+              </div>
+
+              <div id="code-result" class="code-result hidden">
+                <div class="code-meta-top">
+                  <span class="pill pill-olive" id="active-counter">Counter #1</span>
+                  <span class="muted" id="active-label"></span>
+                  <span class="muted" id="active-time"></span>
+                </div>
+
+                <div id="code-tiles" class="code-tiles" aria-live="polite"></div>
+
+                <div class="code-legend">
+                  <span><i class="dot dot-upper"></i>Uppercase</span>
+                  <span><i class="dot dot-lower"></i>Lowercase</span>
+                  <span><i class="dot dot-digit"></i>Number</span>
+                  <span><i class="dot dot-special"></i>Special</span>
+                </div>
+
+                <div class="code-actions">
+                  <button type="button" id="copy-active-btn" class="btn btn-secondary">
+                    Copy Code
+                  </button>
+                  <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Real-World Globe Card -->
+          <div class="card globe-card">
+            <div class="globe-header">
+              <h2>Global node Mesh</h2>
+            </div>
+            <div id="globe-canvas" class="globe-canvas" aria-label="Interactive 3D Globe"></div>
+          </div>
+        </section>
+
+        <!-- History Card -->
+        <section class="card history-card">
+          <div class="card-header">
+            <div>
+              <h2>Issued Code Ledger</h2>
+              <p class="muted">
+                All codes below are permanently consumed on the generator side (1-time use).
+              </p>
+            </div>
+            <div class="header-actions">
+              <button type="button" id="refresh-btn" class="btn btn-ghost btn-sm">
+                Refresh
+              </button>
+              <button type="button" id="reset-btn" class="btn btn-danger btn-sm">
+                Clear &amp; Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Counter</th>
+                  <th>8-Char Code</th>
+                  <th>Label</th>
+                  <th>Issued At</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="history-body">
+                <tr>
+                  <td colspan="6" class="empty-cell">No codes generated yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== OFFLINE VERIFIER MODAL ==================== -->
+    <div id="spec-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="spec-title">Offline Verification Specification</h3>
+          <button type="button" id="close-spec-btn" class="btn btn-ghost btn-sm" aria-label="Close">
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p class="muted">
+            Configure your disconnected verification system with the exact hardcoded secret
+            key and HMAC-SHA256 derivation below. No network link between systems is required.
+          </p>
+
+          <div class="spec-block">
+            <div class="spec-row">
+              <span class="spec-label">Hardcoded Shared Secret</span>
+              <div class="spec-secret-controls">
+                <code id="spec-secret" class="secret-code">•••••••••••••••••••••••••••••••••••</code>
+                <button type="button" id="toggle-secret-btn" class="btn btn-ghost btn-xs">Show</button>
+                <button type="button" id="copy-secret-btn" class="btn btn-ghost btn-xs">Copy</button>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Algorithm</span>
+              <code>HMAC-SHA256(secret, uint64_be(counter)) → 8 × uint32_be % 70</code>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Alphabet (70 chars)</span>
+              <code id="spec-alphabet" class="wrap-code"></code>
+            </div>
+          </div>
+
+          <div class="code-tabs">
+            <button type="button" class="tab-btn active" data-lang="js">Node.js / JS</button>
+            <button type="button" class="tab-btn" data-lang="py">Python</button>
+          </div>
+
+          <pre id="spec-snippet" class="snippet"></pre>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
